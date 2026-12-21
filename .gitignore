@@ -16,3 +16,5 @@ data/*.sqlite-*
 .DS_Store
 .vscode/
 .idea/
+docs/DEMO_SCRIPT.md
+docs/LEARNING_GUIDE.md
