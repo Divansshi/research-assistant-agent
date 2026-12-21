@@ -1,0 +1,32 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	planner(planner)
+	human_review(human_review)
+	researcher(researcher)
+	grader(grader)
+	responder(responder)
+	fact_checker(fact_checker)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> planner;
+	fact_checker -.-> finalize;
+	fact_checker -.-> responder;
+	grader -.-> researcher;
+	grader -.-> responder;
+	human_review -.-> finalize;
+	human_review -.-> researcher;
+	planner -.-> finalize;
+	planner -.-> human_review;
+	planner -.-> researcher;
+	planner -.-> responder;
+	researcher --> grader;
+	responder --> fact_checker;
+	finalize --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

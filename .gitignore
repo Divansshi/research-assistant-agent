@@ -1,0 +1,18 @@
+# secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# conversation database (created when you run the agent)
+data/*.sqlite
+data/*.sqlite-*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

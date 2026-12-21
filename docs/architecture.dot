@@ -1,0 +1,31 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.5, ranksep=0.45, pad=0.3, dpi=200];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, penwidth=1.2];
+  edge [fontname="Helvetica", fontsize=9.5, color="#666666", fontcolor="#444444", arrowsize=0.7];
+  __start__ [label="User question", shape=box, style="rounded", color="#999999", fontcolor="#444444"];
+  __end__ [label="Answer + sources\n(saved to SQLite checkpoint)", shape=box, style="rounded", color="#999999", fontcolor="#444444"];
+  planner [label=<<b>planner</b><br/><font point-size='9.5'>rewrites follow-ups, plans sub-questions</font>>, fillcolor="#EEEDFE", color="#534AB7", fontcolor="#26215C"];
+  human_review [label=<<b>human_review</b><br/><font point-size='9.5'>interrupt(): approve / edit / cancel</font>>, fillcolor="#E1F5EE", color="#0F6E56", fontcolor="#26215C"];
+  researcher [label=<<b>researcher</b><br/><font point-size='9.5'>LLM picks tools, safe parallel calls</font>>, fillcolor="#EEEDFE", color="#534AB7", fontcolor="#26215C"];
+  grader [label=<<b>grader</b><br/><font point-size='9.5'>enough evidence?</font>>, fillcolor="#FAEEDA", color="#854F0B", fontcolor="#26215C"];
+  responder [label=<<b>responder</b><br/><font point-size='9.5'>answer with [n] citations</font>>, fillcolor="#EEEDFE", color="#534AB7", fontcolor="#26215C"];
+  fact_checker [label=<<b>fact_checker</b><br/><font point-size='9.5'>checks every claim vs sources</font>>, fillcolor="#FAEEDA", color="#854F0B", fontcolor="#26215C"];
+  finalize [label=<<b>finalize</b><br/><font point-size='9.5'>adds real source list, saves turn</font>>, fillcolor="#EFEFEF", color="#5E5E5E", fontcolor="#26215C"];
+  tools [label="Tools\nweb_search | arxiv_search |\nknowledge_base_search", shape=folder, style="filled", fillcolor="#E1F5EE", color="#0F6E56", fontsize=10];
+  researcher -> tools [dir=both, style=dashed, color="#0F6E56", label=" tool calls"];
+  {rank=same; researcher; tools}
+  __start__ -> planner;
+  fact_checker -> finalize [label=" verified", style="dashed"];
+  fact_checker -> responder [label=" unsupported claims: rewrite", style="dashed"];
+  grader -> researcher [label=" gaps: search again", style="dashed"];
+  grader -> responder [label=" enough evidence", style="dashed"];
+  human_review -> finalize [label=" cancelled", style="dashed"];
+  human_review -> researcher [label=" approved / edited", style="dashed"];
+  planner -> finalize [label=" invalid input", style="dashed"];
+  planner -> human_review [label=" approval on", style="dashed"];
+  planner -> researcher [label=" new research", style="dashed"];
+  planner -> responder [label=" follow-up: reuse sources", style="dashed"];
+  researcher -> grader;
+  responder -> fact_checker;
+  finalize -> __end__;
+}
