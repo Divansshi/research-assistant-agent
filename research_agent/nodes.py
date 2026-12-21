@@ -1,23 +1,17 @@
 """
-The NODES: each one is a step of the agent, written as a plain Python function.
+The graph's nodes.
 
-Every node:
-  * receives the current state (and the run's `config`)
-  * does one job
-  * returns a dict with ONLY the state keys it changes
+Each node takes the current state (plus the run config), does one job and
+returns a dict with only the keys it changed. Which node runs next is decided
+in graph.py, not here.
 
-The order the nodes run in is NOT decided here; that's the graph's job (graph.py).
-Keeping "what each step does" separate from "what runs next" is the main idea
-behind LangGraph.
-
-Nodes in this file:
-  planner       understand the question, rewrite follow-ups, make a plan
-  human_review  pause and let the user approve, edit or cancel the plan
-  researcher    let the LLM pick tools, run them safely, store the evidence
-  grader        decide if the evidence is enough or another round is needed
+  planner       rewrite follow-ups into standalone questions and make a plan
+  human_review  pause so the user can approve, edit or cancel the plan
+  researcher    let the LLM pick tools, run them, store the evidence
+  grader        decide whether the evidence is enough or another round is needed
   responder     write the answer with [n] citations
-  fact_checker  verify the citations and claims, send back for one rewrite if needed
-  finalize      attach the real source list, save the answer to the chat history
+  fact_checker  check citations and claims, ask for one rewrite if needed
+  finalize      attach the source list and save the answer to the chat history
 """
 
 from __future__ import annotations
@@ -180,7 +174,7 @@ class ResearchNodes:
         # The value we pass is shown to the user. When the app resumes the graph with
         # Command(resume=...), interrupt() returns that value and the node carries on.
         #
-        # Important LangGraph detail: on resume, this node runs again FROM THE TOP.
+        # On resume, LangGraph runs this node again from the start.
         # So nothing with side effects (API calls, appending to lists) may happen
         # before interrupt(), or it would happen twice.
         decision = interrupt({

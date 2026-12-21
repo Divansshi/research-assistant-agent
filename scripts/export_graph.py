@@ -1,11 +1,10 @@
 """
-Export the agent's graph as a diagram, generated FROM THE CODE.
+Exports the compiled graph as a diagram.
 
-  docs/graph.mmd          Mermaid text (GitHub renders this in the README)
-  docs/architecture.png   picture (needs Graphviz: `brew install graphviz` on a Mac)
+  docs/graph.mmd          Mermaid text
+  docs/architecture.png   image (needs Graphviz: `brew install graphviz`)
 
-Because the diagram comes from the compiled graph, it can't drift out of sync
-with the code.
+The diagram is generated from the graph itself, so it always matches the code.
 
 Run:  python scripts/export_graph.py
 """

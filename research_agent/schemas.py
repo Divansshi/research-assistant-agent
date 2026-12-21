@@ -1,12 +1,9 @@
 """
-Pydantic schemas for STRUCTURED OUTPUT.
+Pydantic schemas for structured LLM output.
 
-Instead of asking the LLM for free text and hoping we can parse it, we hand it
-one of these classes and it must reply with JSON that fits. LangChain's
-`with_structured_output(Schema)` does the conversion and gives us back a real
-Python object, so `plan.sub_questions[0].question` just works.
-
-The `description=` texts matter: they are sent to the LLM as instructions.
+`with_structured_output(Schema)` makes the model reply with JSON matching one
+of these classes and returns a parsed object. The `description=` strings are
+sent to the model, so they double as instructions.
 """
 
 from __future__ import annotations

@@ -1,10 +1,9 @@
 """
-Builds the tool registry the agent uses.
+Builds the tool registry.
 
-The descriptions below are prompts in disguise: the LLM reads them to decide
-which tool fits which question, so they say clearly what each tool is good at.
-The `fallback` field wires up graceful degradation (web -> knowledge base,
-arXiv -> web).
+The LLM reads these descriptions when choosing tools, so each one says what
+the tool is good for. `fallback` names the tool to try if one fails
+(web -> knowledge base, arXiv -> web).
 """
 
 from __future__ import annotations

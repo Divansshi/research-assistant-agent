@@ -1,9 +1,8 @@
 """
-Tool 1: web search.
+Web search.
 
-Uses Tavily (a search API built for AI agents) when TAVILY_API_KEY is set,
-and DuckDuckGo otherwise, which needs no key at all. Both return a list of
-SearchHit objects so the rest of the agent doesn't care which one ran.
+Uses Tavily if TAVILY_API_KEY is set, otherwise DuckDuckGo (no key needed).
+Both return SearchHit objects, so callers don't need to know which ran.
 """
 
 from __future__ import annotations

@@ -1,21 +1,14 @@
 """
-The agent's STATE: the shared notebook every node reads from and writes to.
+State shared by all nodes.
 
-How LangGraph uses this:
-  * Each node is a function `node(state) -> dict`. It receives the current
-    state and returns ONLY the keys it wants to change.
-  * LangGraph merges that dict into the state. For most keys, "merge" means
-    "overwrite". For `messages` we attach a *reducer* (`add_messages`) so new
-    messages are APPENDED instead of replacing the whole list.
-  * After every node, the checkpointer saves a snapshot of this state to
-    SQLite under the conversation's `thread_id`. That's what gives us memory
-    across turns and across program restarts.
+Nodes return only the keys they change and LangGraph merges them in. Most keys
+are overwritten; `messages` uses the `add_messages` reducer so new messages are
+appended. After each node the checkpointer saves the state to SQLite under the
+conversation's thread_id, which is how memory survives restarts.
 
-There are two kinds of fields here:
-  1. Conversation-level: survive from one question to the next
-     (messages, evidence, turn, topic).
-  2. Turn-level: describe the question being worked on right now. The planner
-     resets them at the start of every turn.
+Conversation-level fields (messages, evidence, turn, topic) carry over between
+questions. Turn-level fields describe the current question and are reset by
+the planner at the start of each turn.
 """
 
 from __future__ import annotations

@@ -16,5 +16,7 @@ data/*.sqlite-*
 .DS_Store
 .vscode/
 .idea/
+
+# personal notes (not part of the submission)
 docs/DEMO_SCRIPT.md
 docs/LEARNING_GUIDE.md

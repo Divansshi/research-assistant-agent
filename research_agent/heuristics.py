@@ -1,14 +1,12 @@
 """
-Rule-based stand-ins for every LLM step.
+Rule-based versions of each LLM step.
 
-These run in two situations:
-  1. Offline mode (no API key): the whole agent still works end to end, which
-     makes the tests free and lets anyone try the project straight after cloning.
-  2. Graceful degradation: if the LLM fails mid-conversation (quota, outage,
-     invalid JSON), the node uses these rules for that step, tells the user,
-     and keeps going.
+Used in two cases:
+  1. Offline mode, when no API key is set. The tests rely on this.
+  2. When an LLM call fails mid-run (quota, outage, invalid JSON). The node
+     uses the rule for that step and adds a note to the answer.
 
-They're deliberately simple. The quality comes from the LLM; this is the safety net.
+The rules are kept simple on purpose. They only need to keep the agent running.
 """
 
 from __future__ import annotations

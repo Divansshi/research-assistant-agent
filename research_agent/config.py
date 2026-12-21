@@ -1,10 +1,8 @@
 """
-Settings for the research agent.
+Settings, read from environment variables or from `.env` (via python-dotenv).
 
-Everything configurable lives here and is read from environment variables
-(or from a `.env` file, which python-dotenv loads for us). Keeping settings in
-one place means the rest of the code never calls os.getenv() directly, so it's
-easy to see every knob the project has.
+The rest of the code reads settings from here and never calls os.getenv()
+itself, so every option is listed in one file.
 """
 
 from __future__ import annotations

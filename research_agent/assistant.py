@@ -1,15 +1,14 @@
 """
-ResearchAssistant: the one object the CLI, the web UI and the tests talk to.
+ResearchAssistant wraps the compiled graph and the SQLite checkpointer.
 
-It owns the compiled graph and the SQLite checkpointer, and turns LangGraph's
-raw stream into simple events:
+The CLI, the Streamlit app and the tests all go through this class. It turns
+LangGraph's stream into three kinds of event:
   Event("node", node="researcher", data={...})   a node finished
-  Event("interrupt", data={"plan": [...]})        the graph is waiting for plan approval
+  Event("interrupt", data={"plan": [...]})        waiting for plan approval
   Event("done", data={"answer": "..."})           the turn is complete
 
-About THREADS: every conversation has a thread_id. The checkpointer stores
-state per thread_id, so using the same id continues a conversation (even
-after restarting the program), and a new id starts a fresh one.
+Each conversation has a thread_id. Reusing an id continues that conversation,
+including after a restart, and a new id starts a fresh one.
 """
 
 from __future__ import annotations

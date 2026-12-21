@@ -1,9 +1,8 @@
 """
-Tool 2: academic paper search on arXiv.
+arXiv paper search.
 
-arXiv has a free public API (no key needed) that returns results as Atom XML.
-We parse the XML with Python's built-in ElementTree, so there's no extra
-dependency.
+Uses the free arXiv API (no key). Results come back as Atom XML, parsed with
+the standard library's ElementTree.
 """
 
 from __future__ import annotations

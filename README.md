@@ -1,8 +1,8 @@
-# Research Assistant Agent (LangGraph)
+# Research assistant agent (LangGraph)
 
 A research agent built with LangGraph. You give it a topic, it plans the research, searches with three tools, checks whether it has enough evidence, writes an answer with numbered citations, and then fact-checks its own answer before showing it. Conversations are saved to SQLite, so you can close the program, open it again and carry on where you left off.
 
-It ships with a small knowledge base on warehouse management, manufacturing execution, inventory control and ERP integration, so it can answer operations questions offline as well as from the web.
+It comes with a small knowledge base on warehouse management, manufacturing execution, inventory control and ERP integration, so it can answer operations questions offline as well as from the web.
 
 ![Agent graph](docs/architecture.png)
 
@@ -33,7 +33,7 @@ python3 --version
 If it says 3.9 or lower, install Python 3.12 from https://www.python.org/downloads/ and open a new terminal.
 
 ```bash
-git clone https://github.com/<your-username>/research-assistant-agent.git
+git clone https://github.com/Divansshi/research-assistant-agent.git
 cd research-assistant-agent
 
 python3 -m venv .venv          # create an isolated environment for this project
@@ -51,7 +51,7 @@ cp .env.example .env           # then open .env and paste your key
 
 If something doesn't work, run `python scripts/check_setup.py`. It lists the Gemini models your key can use, makes a test call and tests each tool, printing the real error messages.
 
-No key? The agent still runs in offline mode: the same graph, with simple rules in place of the LLM. Useful for trying things out and for the tests, but the answers are extractive rather than written.
+Without a key the agent runs in offline mode: the same graph, with simple rules in place of the LLM. That's enough for the tests and for trying the flow, but the answers are pasted together from the sources rather than written.
 
 ## Running it
 
@@ -103,7 +103,7 @@ research_agent/
   tools/           base.py (registry, retries, fallbacks), web_search, arxiv_search, knowledge_base
 knowledge_base/    reference notes the knowledge base tool searches
 tests/             pytest suite
-docs/              architecture diagram, write-up, learning guide, demo script
+docs/              architecture diagram and write-up
 scripts/           export_graph.py regenerates the diagram from the code
 app.py             Streamlit UI
 cli.py             terminal UI

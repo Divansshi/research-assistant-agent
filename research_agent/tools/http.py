@@ -1,10 +1,9 @@
 """
-Shared HTTPS helper for the tools.
+HTTPS helper shared by the tools.
 
-Why this exists: Python installed from python.org on a Mac doesn't use the
-Mac's own list of trusted certificates, so plain urllib calls fail with
-"CERTIFICATE_VERIFY_FAILED". We use the `certifi` package's certificate list
-instead, which works the same on every machine. Verification stays ON.
+python.org builds of Python on macOS don't use the system certificate store,
+so plain urllib requests fail with CERTIFICATE_VERIFY_FAILED. This uses the
+certifi bundle instead. Certificate verification stays on.
 """
 
 from __future__ import annotations

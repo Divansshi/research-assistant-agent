@@ -1,14 +1,10 @@
 """
-Web interface for the research agent (Streamlit).
+Streamlit interface for the research agent.
 
 Run:  streamlit run app.py
 
-What you can see here that the CLI only prints as text:
-  * each node lighting up live as the graph runs
-  * the research plan, which you can approve, edit or cancel (human-in-the-loop)
-  * every tool call, its status, retries and fallbacks
-  * all sources collected in the conversation
-  * saved conversations you can switch between (state persistence)
+Shows each node as it runs, the plan approval step, every tool call (with
+retries and fallbacks), the collected sources and the list of saved conversations.
 """
 
 from __future__ import annotations

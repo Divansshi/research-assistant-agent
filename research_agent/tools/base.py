@@ -1,22 +1,16 @@
 """
-The tool-calling mechanism.
+Tool registry and the tool-calling flow.
 
-How "tool calling" works in this project, step by step:
-  1. Each tool is registered with a name, a description and an argument schema
-     (a pydantic model). See `ToolSpec` below.
-  2. The researcher node shows those specs to the LLM (LangChain's
-     `bind_tools`). The LLM doesn't run anything itself. It replies with
-     something like: {"name": "web_search", "args": {"query": "WMS trends"}}.
-  3. Our `ToolRegistry.run()` takes that request, checks the tool exists,
-     validates the arguments, runs the Python function, and wraps whatever
-     happens (success, empty result, crash) in a `ToolResult`.
+  1. Each tool is registered as a ToolSpec: name, description, pydantic args schema.
+  2. The researcher node passes the specs to the LLM with `bind_tools`. The LLM
+     replies with requests like {"name": "web_search", "args": {"query": "..."}}.
+  3. ToolRegistry.run() checks the name, validates the args, runs the function
+     and wraps the outcome in a ToolResult.
 
-Error handling lives here so no tool can crash the agent:
-  * bad tool name or bad arguments  -> "failed" result with a clear message
-  * exception or timeout            -> retried once, then the tool's fallback
-                                       tool is tried with the same query
-  * everything failed               -> "failed" result; the agent carries on
-                                       with whatever other evidence it has
+Failures never reach the graph as exceptions:
+  * unknown tool or bad args  -> "failed" result with the reason
+  * exception or timeout      -> one retry, then the fallback tool with the same query
+  * everything failed         -> "failed" result; the agent uses whatever evidence it has
 """
 
 from __future__ import annotations

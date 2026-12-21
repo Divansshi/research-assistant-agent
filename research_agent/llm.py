@@ -1,16 +1,14 @@
 """
-The LLM layer: a thin wrapper around a LangChain chat model.
+Thin wrapper around a LangChain chat model.
 
-Why wrap it instead of calling the model directly in every node?
-  * One place to handle failures. Every call is retried and, if the main model
-    fails (quota, outage, bad JSON), the next model in the list is tried. If all
-    of them fail we raise `LLMError`, and the node falls back to rule-based
-    logic (see heuristics.py) instead of crashing.
-  * The nodes only need three abilities, so the interface stays small:
-      - structured(): get a reply that fits a pydantic schema
-      - choose_tools(): native tool/function calling
-      - write(): plain text generation
-  * Tests can swap in a fake object with the same three methods.
+Every call is retried, and if the main model fails (quota, outage, bad JSON)
+the fallback model is tried. If both fail it raises `LLMError` and the node
+switches to the rules in heuristics.py.
+
+Nodes only use three methods, which also makes the wrapper easy to fake in tests:
+  - structured(): reply parsed into a pydantic schema
+  - choose_tools(): native tool calling
+  - write(): plain text
 """
 
 from __future__ import annotations

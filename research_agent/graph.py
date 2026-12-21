@@ -1,7 +1,5 @@
 """
-The GRAPH: wires the nodes together.
-
-Reading this file top to bottom gives you the agent's whole control flow:
+Builds the LangGraph graph: nodes, edges and routing functions.
 
     START -> planner
     planner      --(route_after_planner)-->  human_review | researcher | responder | finalize
@@ -12,10 +10,8 @@ Reading this file top to bottom gives you the agent's whole control flow:
     fact_checker --(route_after_fact_check)> responder (rewrite) | finalize
     finalize     ------------------------->  END
 
-A "conditional edge" is a routing function: it looks at the state and returns
-the NAME of the next node. That's how the agent makes decisions. The loops
-always have a limit (max research rounds, max revisions), so the agent can
-never get stuck going round forever.
+Each routing function reads the state and returns the name of the next node.
+Both loops are capped (MAX_RESEARCH_ROUNDS and MAX_REVISIONS).
 """
 
 from __future__ import annotations

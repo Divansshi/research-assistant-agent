@@ -1,15 +1,15 @@
 """
-Setup checker: run this when something isn't working.
+Setup checker. Run it when something isn't working:
 
   python scripts/check_setup.py
 
-It checks, one by one, and prints the REAL error messages:
-  1. which LLM provider and model the agent will use
-  2. (Gemini) which models your API key is allowed to use
-  3. a tiny test call to your configured model
+It prints the actual error for each of these:
+  1. which LLM provider and model will be used
+  2. (Gemini) which models the API key can access
+  3. a short test call to the configured model(s)
   4. each search tool (DuckDuckGo/Tavily, arXiv, knowledge base)
 
-Your API key is never printed.
+The API key itself is never printed.
 """
 
 from __future__ import annotations

@@ -1,10 +1,9 @@
 """
-Shared test fixtures.
+Shared fixtures.
 
-The tests never touch the internet or a paid API:
-  * web and arXiv search are replaced with fake functions
-  * the knowledge base tool is real (it's local)
-  * the LLM is either None (offline rules) or a FakeLLM with scripted replies
+No test uses the network or a paid API: web and arXiv search are faked, the
+knowledge base tool is real (it's local), and the LLM is either None (offline
+rules) or a FakeLLM with scripted replies.
 """
 
 from __future__ import annotations

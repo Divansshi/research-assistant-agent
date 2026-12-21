@@ -1,6 +1,5 @@
 """
-All prompts in one file, so you can read exactly what the LLM is told at each step.
-Each node fills in the {placeholders} with values from the state.
+Prompt templates for each LLM step. Nodes fill in the {placeholders}.
 """
 
 PLANNER_SYSTEM = """You are the planning step of a research assistant.

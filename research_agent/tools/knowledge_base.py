@@ -1,19 +1,10 @@
 """
-Tool 3: document retrieval over a local knowledge base.
+Search over the local Markdown files in `knowledge_base/`.
 
-This is a tiny version of what companies do with their internal documents
-(often called RAG, retrieval-augmented generation):
-  1. Split every Markdown file in `knowledge_base/` into sections (one per heading).
-  2. When a query comes in, score every section with BM25, a classic ranking
-     formula search engines used long before LLMs. It rewards sections that
-     contain the query's words, especially rare words, without being fooled by
-     very long sections.
-  3. Return the best-scoring sections.
-
-It's pure Python, works offline and is fast for a few hundred sections. The
-write-up explains why we'd move to embeddings and a vector database at scale.
-To teach the agent about something new, drop a .md or .txt file into
-`knowledge_base/`.
+Each file is split into sections at its headings, and sections are ranked
+against the query with BM25. Pure Python, works offline, and is fast enough
+for a few hundred sections. A larger corpus would need embeddings and a vector
+store (see the write-up). Add a .md or .txt file to `knowledge_base/` to extend it.
 """
 
 from __future__ import annotations
