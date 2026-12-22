@@ -14,6 +14,13 @@ from .base import SearchHit, ToolError
 from .http import urlopen
 
 TAVILY_URL = "https://api.tavily.com/search"
+SEARCH_TRIES = 3  # the free search can return only ad links, so try again before giving up
+AD_LINKS = ("bing.com/aclick", "duckduckgo.com/y.js", "google.com/aclk", "googleadservices.com")
+
+
+def is_real_link(url: str) -> bool:
+    """False for ad links and for cut-off redirect paths such as '/go/v1/...'."""
+    return url.startswith(("http://", "https://")) and not any(ad in url for ad in AD_LINKS)
 
 
 def make_web_search(tavily_api_key: str = "", timeout: int = 15):
@@ -40,12 +47,19 @@ def make_web_search(tavily_api_key: str = "", timeout: int = 15):
             from ddgs import DDGS  # imported here so the package is only needed if used
         except ImportError as exc:
             raise ToolError("The 'ddgs' package is not installed (pip install ddgs).") from exc
-        try:
-            results = DDGS(timeout=timeout).text(query, max_results=max_results) or []
-        except Exception as exc:
-            raise ToolError(f"DuckDuckGo search failed: {exc}") from exc
-        return [SearchHit(title=r.get("title", "Untitled"), url=r.get("href", ""),
-                          snippet=(r.get("body") or "")[:1200])
-                for r in results if r.get("href")]
+        last_error = "only ad or redirect links came back"
+        for _ in range(SEARCH_TRIES):
+            try:
+                # Ask for extra results, because some are dropped below.
+                results = DDGS(timeout=timeout).text(query, max_results=max_results * 3) or []
+            except Exception as exc:
+                last_error = str(exc)
+                continue
+            hits = [SearchHit(title=r.get("title", "Untitled"), url=r["href"],
+                              snippet=(r.get("body") or "")[:1200])
+                    for r in results if is_real_link(r.get("href", ""))]
+            if hits:
+                return hits[:max_results]
+        raise ToolError(f"DuckDuckGo search failed: {last_error}")
 
     return tavily_search if tavily_api_key else duckduckgo_search
