@@ -17,6 +17,19 @@
 
 ---
 
+## 🎬 Demo
+
+<p align="center">
+  <img src="docs/demo/research-assistant-demo.gif" alt="Research Assistant Agent demo: asking a question, a cited answer with its sources, a follow-up answered from memory, editing and approving the plan, a simulated web search outage, and reopening a saved conversation" width="880" />
+</p>
+
+<p align="center">
+  <sub>Ask a question · cited answer · real sources · follow-up from memory · edit and approve the plan · web search outage handled · reopen a saved chat.
+  <a href="docs/demo/research-assistant-demo.mp4">▶ Watch the full walkthrough (6 min, with audio)</a></sub>
+</p>
+
+---
+
 ## ✨ What it does
 
 <table>
