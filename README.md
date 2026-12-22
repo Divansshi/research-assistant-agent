@@ -25,7 +25,7 @@
 
 <p align="center">
   <sub>Ask a question · cited answer · real sources · follow-up from memory · edit and approve the plan · web search outage handled · reopen a saved chat.
-  <a href="docs/demo/research-assistant-demo.mp4">▶ Watch the full walkthrough (6 min, with audio)</a></sub>
+  <a href="https://youtu.be/IY8zFioX17k">▶ Watch the full walkthrough on YouTube (6 min, with audio)</a></sub>
 </p>
 
 ---
